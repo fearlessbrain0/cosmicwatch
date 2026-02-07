@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mission Login - Cosmic Watch</title>
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body class="auth-bg">
+
+<header class="navbar">
+<h2>🌌 Cosmic Watch</h2>
+<a href="{% url 'index' %}">Home</a>
+</header>
+
+<section class="auth-section">
+
+<div class="auth-card">
+
+<h2>Mission Access</h2>
+
+<p class="auth-subtext">
+Login to access planetary threat dashboard
+</p>
+
+<form method="post" action="{% url 'login' %}">
+{% csrf_token %}
+
+<div class="input-group">
+<input type="text" name="username" required>
+<label>Username</label>
+</div>
+
+<div class="input-group">
+<input type="password" name="password" required>
+<label>Password</label>
+</div>
+
+<!-- role removed: single-user login -->
+
+<button class="auth-btn">Sign In</button>
+
+</form>
+
+<p class="auth-switch">
+New user?
+<a href="{% url 'signup' %}">Create Account</a>
+</p>
+
+</div>
+
+</section>
+
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>

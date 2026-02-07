@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Watchlist - Cosmic Watch</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top, #0b1d2a, #02070d);
+    color: #e6f1ff;
+    min-height: 100vh;
+}
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 240px;
+    background: rgba(10, 25, 47, 0.95);
+    padding: 25px 20px;
+}
+
+.sidebar h3 {
+    font-size: 1.4rem;
+    margin-bottom: 30px;
+    color: #7dd3fc;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    margin-bottom: 15px;
+}
+
+.sidebar ul li a {
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 10px 14px;
+    display: block;
+    border-radius: 8px;
+}
+
+.sidebar ul li a:hover {
+    background: rgba(125, 211, 252, 0.15);
+    color: white;
+}
+
+/* MAIN */
+.main {
+    flex: 1;
+    padding: 30px 40px;
+}
+
+.main h2 {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+}
+
+/* GRID */
+.watchlist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+/* CARD */
+.asteroid-card {
+    background: linear-gradient(160deg,
+        rgba(30, 58, 138, 0.3),
+        rgba(2, 6, 23, 0.95)
+    );
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid rgba(125, 211, 252, 0.25);
+}
+
+/* HEADER */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.card-header h4 {
+    color: #7dd3fc;
+}
+
+/* RISK */
+.risk {
+    font-size: 0.7rem;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: bold;
+}
+
+.safe {
+    background: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+}
+
+.medium {
+    background: rgba(251, 191, 36, 0.15);
+    color: #facc15;
+}
+
+.danger {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+}
+
+/* DATA */
+.data-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.data-box {
+    background: rgba(255,255,255,0.04);
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.label {
+    font-size: 0.7rem;
+    color: #94a3b8;
+}
+
+.value {
+    font-weight: bold;
+    margin-top: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h3>🌌 Cosmic Watch</h3>
+        <ul>
+            <li><a href="{% url 'dashboard' %}">📡 Dashboard</a></li>
+            <li><a href="{% url 'watchlist' %}">⭐ Watchlist</a></li>
+        </ul>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+        <h2>⭐ Personal Asteroid Watchlist</h2>
+
+        <div class="watchlist-grid">
+            <!-- JS will populate the watchlist from localStorage -->
+        </div>
+
+        <script src="{% static 'js/watchlist.js' %}"></script>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cosmic Watch Dashboard</title>
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body class="dashboard-bg">
+
+<div class="dashboard-container">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+<h2 class="logo">🌌 Cosmic Watch</h2>
+
+<a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+
+<ul>
+<li onclick="showPanel('feed')">📡 Data Feed</li>
+<li onclick="showPanel('risk')">⚠ Risk Analytics</li>
+<li onclick="showPanel('alerts')">🚨 Alerts</li>
+<li><a href="{% url 'watchlist' %}">⭐ Watchlist</a></li>
+</ul>
+
+</aside>
+
+<!-- MAIN PANEL -->
+<main class="main">
+
+<!-- HERO ORBIT -->
+<section class="hero-visual">
+
+<div class="orbit-container">
+<div class="orbit-ring"></div>
+<div class="planet-core"></div>
+<div class="asteroid-orbit"></div>
+</div>
+
+<h1 class="dashboard-title">Mission Control Interface</h1>
+
+</section>
+
+<!-- PANELS -->
+<section id="feed" class="panel active">
+<h3>Live Asteroid Feed</h3>
+<div class="asteroid-grid"></div>
+</section>
+
+<section id="risk" class="panel">
+<h3>Threat Risk Analytics</h3>
+<div class="risk-panel"></div>
+</section>
+
+<section id="alerts" class="panel">
+<h3>Emergency Alert Center</h3>
+<div class="alert-panel"></div>
+</section>
+
+</main>
+
+</div>
+
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>
