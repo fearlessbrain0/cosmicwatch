@@ -20,5 +20,4 @@ COPY . /app/
 
 EXPOSE 8000
 
-CMD sh -c "python manage.py collectstatic --noinput && python manage.py migrate && gunicorn --bind 0.0.0.0:$PORT cosmicwatch.wsgi:application"
-
+CMD sh -c "python manage.py collectstatic --noinput && python manage.py migrate && gunicorn cosmicwatch.wsgi:application --bind 0.0.0.0:$PORT"
